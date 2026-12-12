@@ -29,6 +29,11 @@ export class DitaUtils {
     private static readonly MARKDOWN_EXTENSIONS: string[] = ["md", "markdown", "mdown", "mkdn", "mdwn", "mkd", "rmd"];
     private static readonly DITA_ALIAS_FORMATS: string[] = ["mdita", "markdown", "hdita", "html"];
 
+    static resetIds(): void {
+        DitaUtils.nextGeneratedId = 0;
+        DitaUtils.radicalIdCounter = 0;
+    }
+
     static quotePathSegment(segment: string): string {
         return URIComponent.encode(URIComponent.quotePath(segment));
     }

@@ -23,6 +23,10 @@ export class WrapTopicrefTitle {
 
     private static counter: number = 0;
 
+    static resetIds(): void {
+        WrapTopicrefTitle.counter = 0;
+    }
+
     static processMap(map: DitaElement, mapPath: string, documents: LoadedDocuments): void {
         const urlPrefix: string = DitaUtils.resolveDocumentPath(mapPath, WrapTopicrefTitle.BASENAME_PREFIX);
         WrapTopicrefTitle.process(map, urlPrefix, documents);

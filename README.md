@@ -31,7 +31,7 @@ In addition to CommonMark, MDITA files may use these Markdown extensions:
 
 ## Installation
 
-TypesDitac requires Node.js 24 or newer.
+TypesDitac requires Node.js 24.22 or newer.
 
 ### Option 1: Install globally with npm
 

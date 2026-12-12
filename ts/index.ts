@@ -12,6 +12,8 @@
  * defined by the Mozilla Public License, v. 2.0.
  */
 
+export { TypesDitacCommand } from "./typesditac.js";
+
 export { DitaElement } from "./dom/DitaElement.js";
 export { DitaDOMBuilder } from "./dom/DitaDOMBuilder.js";
 
@@ -49,9 +51,7 @@ export { CopyMeta } from "./preprocess/CopyMeta.js";
 export { ExtractAsImage, ExtractAsImageSpec, ExtractedValue } from "./preprocess/ExtractAsImage.js";
 export { FrontBackMatter } from "./preprocess/FrontBackMatter.js";
 export { GeneratedListTopicBuilder } from "./preprocess/GeneratedListTopicBuilder.js";
-export {
-    IndexTerms
-} from "./preprocess/IndexTerms.js";
+export { IndexTerms } from "./preprocess/IndexTerms.js";
 export { IndexTerm } from "./preprocess/IndexTerm.js";
 export { IndexTermRef } from "./preprocess/IndexTermRef.js";
 export { IndexAnchor } from "./preprocess/IndexAnchor.js";

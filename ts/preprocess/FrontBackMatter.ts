@@ -98,11 +98,11 @@ export class FrontBackMatter {
         return DitaUtils.getChildByClass(booklists, "bookmap/" + name) !== undefined;
     }
 
-    private static readonly CANONICAL_ORDER: string[] = ["toc", "figurelist", "tablelist", "examplelist", "equationlist", "indexlist"];
+    static readonly SECTIONS: string[] = ["toc", "figurelist", "tablelist", "examplelist", "equationlist", "indexlist"];
 
     private static canonicalizeGroup(group: string[]): string[] {
         const present: Set<string> = new Set(group);
-        return FrontBackMatter.CANONICAL_ORDER.filter((name: string): boolean => present.has(name));
+        return FrontBackMatter.SECTIONS.filter((name: string): boolean => present.has(name));
     }
 
     private static createFrontBackMatter(items: string[][], isBackMatter: boolean): DitaElement | undefined {

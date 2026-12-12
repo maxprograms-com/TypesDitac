@@ -26,6 +26,10 @@ export type LoadedTopicParent = LoadedDocument | LoadedTopic;
 export class LoadedTopic {
     private static nextGeneratedIdCounter: number = 0;
 
+    static resetIds(): void {
+        LoadedTopic.nextGeneratedIdCounter = 0;
+    }
+
     readonly element: DitaElement;
     readonly parent: LoadedTopicParent;
     sourceHref: string | undefined;
