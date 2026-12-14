@@ -167,7 +167,7 @@
         "numberListingLines": "Numbering lines in listings...",
         "writingLists": "Saving information about preprocessed files to \"{0}\"...",
         "writingChunk": "Saving preprocessed file \"{0}\"...",
-        "duplicateId": "\"{0}\", duplicate ID; first occurence found at {1}",
+        "duplicateId": "\"{0}\", duplicate ID",
         "invalidLanguageCode": "\"{0}\", invalid language code; ignoring it"
     },
     "DITAUtil": {

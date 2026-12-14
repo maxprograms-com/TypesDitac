@@ -831,7 +831,7 @@ export class TypesDitacPreprocessor {
                         this.diagnostics.warning(
                             this.diagnostics.i18n.format(
                                 this.diagnostics.i18n.getString("PreProcessor", "duplicateId"),
-                                [originalId, "???"]
+                                [originalId]
                             ),
                             documentPath
                         );
