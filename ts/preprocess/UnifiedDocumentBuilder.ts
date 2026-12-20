@@ -36,8 +36,14 @@ export class UnifiedDocumentBuilder {
     ]);
 
     private static readonly MESSAGE_FILE_NAMES: string[] = [
-        "cs", "de", "en", "es", "fr", "it", "pl", "ru", "nn", "nb", "ja", "nl", "zh"
+        "ar", "be", "bg", "bs", "ca", "cs", "da", "de", "el", "en", "es", "et", "fa", "fi", "fr", "he", "hi", "hr",
+        "hu", "id", "is", "it", "ja", "kk", "ko", "lt", "lv", "mk", "mr", "ms", "nb", "ne", "nl", "nn", "pl", "pt",
+        "ro", "ru", "sk", "sl", "sr", "sr-Latn", "sv", "th", "tr", "uk", "ur", "vi", "zh", "zh-Hant"
     ];
+
+    private static readonly MESSAGE_FILE_ALIASES: Map<string, string> = new Map([
+        ["no", "nb"], ["zh-TW", "zh-Hant"], ["zh-HK", "zh-Hant"], ["zh-MO", "zh-Hant"]
+    ]);
 
     private static readonly AUTO_TITLE_KEYS: Map<string, string> = new Map([
         ["toc", "tableOfContents"],
@@ -314,7 +320,10 @@ export class UnifiedDocumentBuilder {
     private localize(key: string, context: DitaElement): string {
         const lang: string = UnifiedDocumentBuilder.contextLang(context);
         let messageFileName: string = "en";
-        if (UnifiedDocumentBuilder.MESSAGE_FILE_NAMES.includes(lang)) {
+        const alias: string | undefined = UnifiedDocumentBuilder.MESSAGE_FILE_ALIASES.get(lang);
+        if (alias !== undefined) {
+            messageFileName = alias;
+        } else if (UnifiedDocumentBuilder.MESSAGE_FILE_NAMES.includes(lang)) {
             messageFileName = lang;
         } else {
             const hyphen: number = lang.indexOf("-");
