@@ -447,6 +447,10 @@ export class Chunker {
         }
     }
 
+    private static nameKey(name: string): string {
+        return name.normalize("NFC").toLowerCase();
+    }
+
     private uniqueRootName(chunk: Chunk): string {
         const defaultRootName: string = this.computeDefaultRootName();
 
@@ -473,16 +477,16 @@ export class Chunker {
 
         let name2: string = name;
         let counter: number = 2;
-        while (this.rootNames.has(name2)) {
+        while (this.rootNames.has(Chunker.nameKey(name2))) {
             if (counter > 100) {
                 // Too many conflicts: fall back to a monotonically increasing counter for uniqueness.
                 name2 = name + "-" + (++this.radicalNameCounter).toString(36);
-                break;
+            } else {
+                name2 = name + "-" + (counter++).toString();
             }
-            name2 = name + "-" + (counter++).toString();
         }
 
-        this.rootNames.add(name2);
+        this.rootNames.add(Chunker.nameKey(name2));
         return name2;
     }
 

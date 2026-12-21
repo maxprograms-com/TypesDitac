@@ -15,7 +15,8 @@
 export enum Chunking {
     NONE = "none",
     SINGLE = "single",
-    AUTO = "auto"
+    AUTO = "auto",
+    TOPIC = "topic"
 }
 
 export function chunkingFromString(spec: string): Chunking | undefined {
@@ -27,11 +28,13 @@ export function chunkingFromString(spec: string): Chunking | undefined {
             return Chunking.SINGLE;
         case "auto":
             return Chunking.AUTO;
+        case "topic":
+            return Chunking.TOPIC;
         default:
             return undefined;
     }
 }
 
 export function joinChunkingStringForms(separator: string): string {
-    return [Chunking.NONE, Chunking.SINGLE, Chunking.AUTO].join(separator);
+    return [Chunking.NONE, Chunking.SINGLE, Chunking.AUTO, Chunking.TOPIC].join(separator);
 }

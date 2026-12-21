@@ -742,29 +742,39 @@ export class TypesDitacPreprocessor {
         if (chunkMode === Chunking.AUTO && this.media === "print") {
             chunkMode = Chunking.NONE;
         }
-        if (chunkMode !== Chunking.AUTO) {
-            this.discardChunk(mapRoot, chunkMode === Chunking.SINGLE);
+        if (chunkMode === Chunking.TOPIC) {
+            // The root is filtered too: ChunkPlan.fromMap reads a by-topic value from it.
+            this.filterChunkAttribute(mapRoot, chunkMode);
+            this.discardChunk(mapRoot, chunkMode);
+        } else if (chunkMode !== Chunking.AUTO) {
+            this.discardChunk(mapRoot, chunkMode);
             mapRoot.setAttribute(new XMLAttribute("chunk", "to-content"));
         }
     }
 
-    private discardChunk(element: DitaElement, keepSelect: boolean): void {
+    private discardChunk(element: DitaElement, mode: Chunking): void {
         for (const child of element.getChildren()) {
-            if (keepSelect) {
-                const value: string | undefined = child.getAttribute("chunk")?.getValue();
-                if (value !== undefined && value.length > 0) {
-                    const tokens: string[] = value.trim().split(/\s+/);
-                    const select: string | undefined = tokens.find((token: string): boolean => token.startsWith("select-"));
-                    if (select === undefined) {
-                        child.removeAttribute("chunk");
-                    } else {
-                        child.setAttribute(new XMLAttribute("chunk", select));
-                    }
-                }
-            } else {
-                child.removeAttribute("chunk");
-            }
-            this.discardChunk(child, keepSelect);
+            this.filterChunkAttribute(child, mode);
+            this.discardChunk(child, mode);
+        }
+    }
+
+    private filterChunkAttribute(element: DitaElement, mode: Chunking): void {
+        const value: string | undefined = element.getAttribute("chunk")?.getValue();
+        if (value === undefined) {
+            return;
+        }
+        const tokens: string[] = value.trim().split(/\s+/);
+        let kept: string[] = [];
+        if (mode === Chunking.SINGLE) {
+            kept = tokens.filter((token: string): boolean => token.startsWith("select-")).slice(0, 1);
+        } else if (mode === Chunking.TOPIC) {
+            kept = tokens.filter((token: string): boolean => token === "to-content" || token.startsWith("select-"));
+        }
+        if (kept.length === 0) {
+            element.removeAttribute("chunk");
+        } else {
+            element.setAttribute(new XMLAttribute("chunk", kept.join(" ")));
         }
     }
 

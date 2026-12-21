@@ -177,10 +177,11 @@ export class TypesDitacCommand {
             "Options:\n\n" +
             "  --output-dir <dir>        Where to write the output files\n" +
             "                            (default: <map-dir>/out/ditac/)\n" +
-            "  --chunking <none|single|auto>\n" +
+            "  --chunking <none|single|auto|topic>\n" +
             "                            How to split the output into multiple files\n" +
             "                            (default: none); \"auto\" follows chunk hints in\n" +
-            "                            the map itself\n" +
+            "                            the map itself; \"topic\" makes one chunk per\n" +
+            "                            topic file referenced from the map\n" +
             "  --merge                   Write everything combined into a single,\n" +
             "                            self-contained XML file instead of the chunk\n" +
             "                            and list files\n" +
