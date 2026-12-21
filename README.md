@@ -75,10 +75,11 @@ Options:
 
   --output-dir <dir>        Where to write the output files
                             (default: <map-dir>/out/ditac/)
-  --chunking <none|single|auto>
+  --chunking <none|single|auto|topic>
                             How to split the output into multiple files
                             (default: none); "auto" follows chunk hints in
-                            the map itself
+                            the map itself; "topic" splits each topic into 
+                            a separate file
   --merge                   Write everything combined into a single,
                             self-contained XML file instead of the chunk
                             and list files
